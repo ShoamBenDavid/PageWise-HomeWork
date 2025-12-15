@@ -1,0 +1,140 @@
+// ============================================
+// PageWise Design System - Color Configuration
+// Central config file for colors and theming
+// ============================================
+
+// Brand Colors
+$color-primary: #582A80;
+$color-primary-dark: #33337A;
+$color-primary-light: #8080D7;
+$color-primary-accent: #D9CEFF;
+$color-primary-soft: #F2F0FD;
+$color-primary-softer: #E5E0FC;
+
+// Accent Colors
+$color-accent: #EE9591;
+$color-accent-light: #F7C7C4;
+$color-accent-lighter: #F7CFCD;
+
+// Neutral Colors
+$color-text-primary: #21272A;
+$color-text-secondary: #585760;
+$color-text-tertiary: #8A8990;
+$color-text-title: #555555;
+
+// Background Colors
+$color-bg-white: #FFFFFF;
+$color-bg-light: #EFF2F6;
+$color-bg-gradient-purple: rgba(229, 224, 252, 0.5);
+$color-bg-gradient-coral: rgba(238, 149, 145, 0.5);
+
+// Component Colors
+$color-card-shadow: rgba(128, 128, 215, 0.2);
+$color-button-shadow: rgba(51, 51, 122, 0.12);
+$color-border-input: #F7C7C4;
+$color-neutral-6: #9CB0C9;
+
+// Typography
+$font-primary: 'Assistant', 'Roboto', sans-serif;
+$font-display: 'Playfair Display', serif;
+$font-body: 'Work Sans', 'Roboto', sans-serif;
+
+// Font Sizes
+$font-size-xs: 14px;
+$font-size-sm: 16px;
+$font-size-base: 20px;
+$font-size-lg: 24px;
+$font-size-xl: 33.25px;
+$font-size-2xl: 40px;
+
+// Font Weights
+$font-weight-regular: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+$font-weight-black: 900;
+
+// Spacing
+$spacing-xs: 4px;
+$spacing-sm: 8px;
+$spacing-md: 16px;
+$spacing-lg: 24px;
+$spacing-xl: 32px;
+$spacing-2xl: 48px;
+$spacing-3xl: 64px;
+
+// Border Radius
+$radius-sm: 6px;
+$radius-md: 8px;
+$radius-lg: 11px;
+$radius-xl: 16px;
+$radius-2xl: 24px;
+$radius-full: 100px;
+
+// Shadows
+$shadow-sm: -0.69px 2.08px 8.31px $color-button-shadow;
+$shadow-md: 9px 17px 35px $color-card-shadow;
+
+// Breakpoints
+$breakpoint-sm: 576px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 992px;
+$breakpoint-xl: 1200px;
+$breakpoint-2xl: 1440px;
+
+// Z-indexes
+$z-dropdown: 100;
+$z-sticky: 200;
+$z-modal: 300;
+$z-tooltip: 400;
+
+// Transitions
+$transition-fast: 150ms ease-in-out;
+$transition-normal: 250ms ease-in-out;
+$transition-slow: 350ms ease-in-out;
+
+// ============================================
+// CSS Custom Properties (for runtime theming)
+// ============================================
+
+:root {
+  // Brand
+  --color-primary: #{$color-primary};
+  --color-primary-dark: #{$color-primary-dark};
+  --color-primary-light: #{$color-primary-light};
+  --color-primary-accent: #{$color-primary-accent};
+  --color-primary-soft: #{$color-primary-soft};
+  --color-primary-softer: #{$color-primary-softer};
+  
+  // Accent
+  --color-accent: #{$color-accent};
+  --color-accent-light: #{$color-accent-light};
+  --color-accent-lighter: #{$color-accent-lighter};
+  
+  // Text
+  --color-text-primary: #{$color-text-primary};
+  --color-text-secondary: #{$color-text-secondary};
+  --color-text-tertiary: #{$color-text-tertiary};
+  --color-text-title: #{$color-text-title};
+  
+  // Background
+  --color-bg-white: #{$color-bg-white};
+  --color-bg-light: #{$color-bg-light};
+  
+  // Components
+  --shadow-card: #{$shadow-md};
+  --shadow-button: #{$shadow-sm};
+  
+  // Typography
+  --font-primary: #{$font-primary};
+  --font-display: #{$font-display};
+  --font-body: #{$font-body};
+  
+  // Radius
+  --radius-sm: #{$radius-sm};
+  --radius-md: #{$radius-md};
+  --radius-lg: #{$radius-lg};
+  --radius-xl: #{$radius-xl};
+  --radius-2xl: #{$radius-2xl};
+}
+

@@ -1,0 +1,150 @@
+// ============================================
+// PageWise Global Styles
+// ============================================
+
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+// Import Google Fonts
+@import url('https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Playfair+Display:wght@700;900&family=Work+Sans:wght@400;500&family=Roboto:wght@400;500&display=swap');
+
+// Reset & Base Styles
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  @include custom-scrollbar;
+}
+
+body {
+  font-family: $font-primary;
+  font-weight: $font-weight-regular;
+  color: $color-text-secondary;
+  background-color: $color-bg-white;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  direction: rtl;
+  text-align: right;
+  overflow-x: hidden;
+}
+
+// Typography
+h1, h2, h3, h4, h5, h6 {
+  font-family: $font-primary;
+  font-weight: $font-weight-bold;
+  color: $color-text-primary;
+  margin: 0;
+}
+
+h1 { @include heading-1; }
+h2 { @include heading-2; }
+
+p {
+  @include body-text;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color $transition-fast;
+  
+  &:hover {
+    color: $color-primary;
+  }
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+// Utility Classes
+.container {
+  width: 100%;
+  max-width: $breakpoint-2xl;
+  margin: 0 auto;
+  padding: 0 $spacing-lg;
+  
+  @include respond-to('xl') {
+    padding: 0 100px;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// RTL Support
+[dir="ltr"] {
+  direction: ltr;
+  text-align: left;
+}
+
+// Loading States
+.skeleton {
+  @include skeleton;
+  border-radius: $radius-md;
+}
+
+// Animation Classes
+.fade-in {
+  @include fade-in;
+}
+
+// Page Wrapper
+.page-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  
+  @include bg-gradient-purple;
+  @include bg-gradient-coral;
+}
+
+// Main Content
+.main-content {
+  flex: 1;
+  padding-top: 110px; // Header height
+
+  @media (max-width: $breakpoint-lg) {
+    padding-top: 90px;
+  }
+
+  @media (max-width: $breakpoint-md) {
+    padding-top: 80px;
+  }
+
+  @media (max-width: $breakpoint-sm) {
+    padding-top: 70px;
+  }
+}

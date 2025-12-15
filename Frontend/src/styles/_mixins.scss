@@ -1,0 +1,260 @@
+// ============================================
+// PageWise Design System - Mixins
+// Reusable style patterns
+// ============================================
+
+@use 'variables' as *;
+
+// Responsive Breakpoints
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == 'sm' {
+    @media (min-width: $breakpoint-sm) { @content; }
+  } @else if $breakpoint == 'md' {
+    @media (min-width: $breakpoint-md) { @content; }
+  } @else if $breakpoint == 'lg' {
+    @media (min-width: $breakpoint-lg) { @content; }
+  } @else if $breakpoint == 'xl' {
+    @media (min-width: $breakpoint-xl) { @content; }
+  } @else if $breakpoint == '2xl' {
+    @media (min-width: $breakpoint-2xl) { @content; }
+  }
+}
+
+// Flexbox Helpers
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+// Card Styles
+@mixin card-base {
+  background: $color-bg-white;
+  border-radius: $radius-2xl;
+  box-shadow: $shadow-md;
+  padding: $spacing-sm;
+}
+
+// Button Styles
+@mixin button-base {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6.93px 22.17px;
+  gap: 6.93px;
+  border: none;
+  border-radius: $radius-lg;
+  font-family: $font-primary;
+  font-weight: $font-weight-semibold;
+  font-size: $font-size-sm;
+  line-height: 22px;
+  cursor: pointer;
+  transition: all $transition-fast;
+  box-shadow: $shadow-sm;
+}
+
+@mixin button-primary {
+  @include button-base;
+  background: $color-primary-accent;
+  color: $color-primary-dark;
+
+  &:hover {
+    background: darken($color-primary-accent, 5%);
+    transform: translateY(-1px);
+  }
+}
+
+@mixin button-secondary {
+  @include button-base;
+  background: $color-bg-white;
+  color: $color-primary-dark;
+
+  &:hover {
+    background: $color-bg-light;
+    transform: translateY(-1px);
+  }
+}
+
+// Badge Styles
+@mixin badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-xs 10px;
+  gap: $spacing-xs;
+  background: $color-primary-soft;
+  border-radius: $radius-sm;
+  font-family: $font-primary;
+  font-weight: $font-weight-regular;
+  font-size: $font-size-xs;
+  line-height: 20px;
+  color: $color-primary-light;
+}
+
+// Text Styles
+@mixin heading-1 {
+  font-family: $font-primary;
+  font-weight: $font-weight-bold;
+  font-size: $font-size-2xl;
+  line-height: 50px;
+  color: $color-text-secondary;
+}
+
+@mixin heading-2 {
+  font-family: $font-primary;
+  font-weight: $font-weight-semibold;
+  font-size: $font-size-lg;
+  line-height: 28px;
+  color: $color-text-primary;
+}
+
+@mixin body-text {
+  font-family: $font-primary;
+  font-weight: $font-weight-regular;
+  font-size: $font-size-base;
+  line-height: 140%;
+  letter-spacing: 0.5px;
+  color: $color-text-secondary;
+}
+
+@mixin caption-text {
+  font-family: $font-body;
+  font-weight: $font-weight-regular;
+  font-size: $font-size-sm;
+  line-height: 24px;
+  color: $color-accent;
+}
+
+// RTL Support
+@mixin rtl {
+  direction: rtl;
+  text-align: right;
+}
+
+// Gradient Backgrounds
+@mixin bg-gradient-purple {
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    width: 1269px;
+    height: 1019px;
+    top: -590px;
+    right: -300px;
+    background: $color-bg-gradient-purple;
+    filter: blur(250px);
+    z-index: -1;
+    pointer-events: none;
+  }
+}
+
+@mixin bg-gradient-coral {
+  position: relative;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    width: 1269px;
+    height: 1019px;
+    bottom: -300px;
+    left: -400px;
+    background: $color-bg-gradient-coral;
+    filter: blur(250px);
+    z-index: -1;
+    pointer-events: none;
+  }
+}
+
+// Scrollbar
+@mixin custom-scrollbar {
+  &::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: $color-bg-light;
+    border-radius: 3px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: $color-primary-accent;
+    border-radius: 3px;
+
+    &:hover {
+      background: $color-primary-light;
+    }
+  }
+}
+
+// Input Styles
+@mixin input-base {
+  width: 100%;
+  padding: 8px 16px;
+  background: $color-bg-white;
+  border: 1px solid $color-border-input;
+  border-radius: $radius-md;
+  font-family: $font-primary;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  transition: border-color $transition-fast;
+
+  &:focus {
+    outline: none;
+    border-color: $color-primary-light;
+  }
+
+  &::placeholder {
+    color: $color-text-tertiary;
+  }
+}
+
+// Animations
+@mixin fade-in($duration: $transition-normal) {
+  animation: fadeIn $duration ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Skeleton Loading
+@mixin skeleton {
+  background: linear-gradient(
+    90deg,
+    $color-bg-light 25%,
+    darken($color-bg-light, 5%) 50%,
+    $color-bg-light 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
