@@ -1,0 +1,95 @@
+<div class="page-wrapper">
+  <!-- Header -->
+  <app-header [userData]="userData()" />
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="blog-page">
+      <!-- Page Header -->
+      <section class="blog-header">
+        <div class="blog-header__title-wrapper">
+          <h1 class="blog-header__title">בלוג</h1>
+          <div class="blog-header__underline"></div>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="blog-header__filters">
+          <!-- Search -->
+          <div class="blog-header__search">
+            <input 
+              type="text" 
+              class="blog-header__search-input"
+              placeholder="חיפוש..."
+              (input)="onSearchInput($event)"
+            />
+            <svg class="blog-header__search-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M7.33333 12.6667C10.2789 12.6667 12.6667 10.2789 12.6667 7.33333C12.6667 4.38781 10.2789 2 7.33333 2C4.38781 2 2 4.38781 2 7.33333C2 10.2789 4.38781 12.6667 7.33333 12.6667Z" stroke="#F7CFCD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M14 14L11.1 11.1" stroke="#F7CFCD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <!-- Categories -->
+          <div class="blog-header__categories">
+            @for (category of allCategories(); track category.id) {
+              <button 
+                class="blog-header__category"
+                [class.blog-header__category--active]="isCategorySelected(category.id)"
+                (click)="selectCategory(category.id)"
+              >
+                {{ category.nameHebrew }}
+              </button>
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- Posts Grid -->
+      <section class="blog-posts">
+        @if (isLoading()) {
+          <!-- Loading Skeleton -->
+          <div class="blog-posts__grid">
+            @for (item of [1, 2, 3, 4, 5, 6]; track item) {
+              <div class="blog-posts__skeleton">
+                <div class="skeleton" style="height: 240px; border-radius: 16px;"></div>
+                <div class="skeleton" style="height: 28px; width: 60px; margin-top: 24px;"></div>
+                <div class="skeleton" style="height: 28px; width: 100%; margin-top: 16px;"></div>
+                <div class="skeleton" style="height: 56px; width: 80%; margin-top: 6px;"></div>
+                <div class="skeleton" style="height: 24px; width: 92px; margin-top: 20px;"></div>
+              </div>
+            }
+          </div>
+        } @else if (error()) {
+          <!-- Error State -->
+          <div class="blog-posts__error">
+            <p>{{ error() }}</p>
+            <button class="blog-posts__retry-btn" (click)="loadPosts()">נסה שנית</button>
+          </div>
+        } @else if (posts().length === 0) {
+          <!-- Empty State -->
+          <div class="blog-posts__empty">
+            <p>לא נמצאו מאמרים</p>
+          </div>
+        } @else {
+          <!-- Posts Grid -->
+          <div class="blog-posts__grid">
+            @for (post of posts(); track post.id) {
+              <app-blog-card [post]="post" class="fade-in" />
+            }
+          </div>
+        }
+      </section>
+
+      <!-- Pagination -->
+      @if (!isLoading()) {
+        <section class="blog-pagination">
+          <app-pagination 
+            [currentPage]="currentPage()"
+            [totalPages]="20"
+            (pageChange)="onPageChange($event)"
+          />
+        </section>
+      }
+    </div>
+  </main>
+</div>
+

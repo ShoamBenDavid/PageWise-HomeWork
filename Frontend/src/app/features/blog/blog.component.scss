@@ -1,0 +1,269 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.blog-page {
+  padding: 38px 100px 80px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+// Page Header
+.blog-header {
+  @include flex-column;
+  align-items: flex-end;
+  gap: $spacing-md;
+  margin-bottom: 56px;
+
+  &__title-wrapper {
+    @include flex-column;
+    align-items: flex-end;
+    width: 100%;
+    gap: $spacing-md;
+  }
+
+  &__title {
+    @include heading-1;
+    text-align: right;
+    width: fit-content;
+    margin-left: auto;
+  }
+
+  &__underline {
+    width: 94px;
+    height: 3.57px;
+    background: $color-primary-accent;
+    border-radius: $radius-full;
+    margin-left: auto;
+  }
+
+  &__filters {
+    @include flex-between;
+    flex-direction: row-reverse;
+    width: 100%;
+    gap: $spacing-xl;
+    margin-top: $spacing-md;
+  }
+
+  &__search {
+    position: relative;
+    width: 387px;
+
+    &-input {
+      @include input-base;
+      width: 100%;
+      height: 39px;
+      padding-right: 40px;
+    }
+
+    &-icon {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+  }
+
+  &__categories {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: $spacing-xl;
+  }
+
+  &__category {
+    background: transparent;
+    border: none;
+    font-family: $font-primary;
+    font-weight: $font-weight-regular;
+    font-size: $font-size-lg;
+    line-height: 42px;
+    letter-spacing: -0.48px;
+    color: $color-text-secondary;
+    cursor: pointer;
+    transition: color $transition-fast, font-weight $transition-fast;
+
+    &:hover {
+      color: $color-text-primary;
+    }
+
+    &--active {
+      font-weight: $font-weight-bold;
+      color: $color-text-primary;
+    }
+  }
+}
+
+// Posts Grid
+.blog-posts {
+  margin-bottom: 80px;
+
+  &__grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    column-gap: $spacing-xl;
+    row-gap: $spacing-2xl; // 48px between rows
+  }
+
+  &__skeleton {
+    width: 381px;
+    padding: $spacing-sm;
+    background: $color-bg-white;
+    border-radius: $radius-2xl;
+    box-shadow: $shadow-md;
+  }
+
+  &__error,
+  &__empty {
+    @include flex-center;
+    @include flex-column;
+    gap: $spacing-md;
+    padding: $spacing-3xl;
+    text-align: center;
+
+    p {
+      color: $color-text-secondary;
+      font-size: $font-size-lg;
+    }
+  }
+
+  &__retry-btn {
+    @include button-primary;
+  }
+}
+
+// Pagination
+.blog-pagination {
+  @include flex-center;
+  padding: $spacing-lg 0;
+}
+
+// Responsive
+@media (max-width: $breakpoint-xl) {
+  .blog-page {
+    padding: 38px $spacing-xl 80px;
+  }
+
+  .blog-header {
+    &__filters {
+      flex-direction: column;
+      align-items: flex-end;
+      gap: $spacing-lg;
+    }
+
+    &__search {
+      width: 100%;
+      max-width: 400px;
+    }
+
+    &__categories {
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: $spacing-md;
+    }
+  }
+
+  .blog-posts__grid {
+    justify-content: center;
+    gap: $spacing-xl;
+  }
+}
+
+@media (max-width: $breakpoint-lg) {
+  .blog-page {
+    padding: 32px $spacing-lg 60px;
+  }
+
+  .blog-header {
+    margin-bottom: 40px;
+
+    &__title {
+      font-size: 32px;
+    }
+
+    &__search {
+      max-width: 100%;
+    }
+  }
+
+  .blog-posts {
+    margin-bottom: 60px;
+
+    &__grid {
+      row-gap: $spacing-xl;
+    }
+
+    &__skeleton {
+      width: 100%;
+      max-width: 381px;
+    }
+  }
+}
+
+@media (max-width: $breakpoint-md) {
+  .blog-page {
+    padding: 24px $spacing-md 48px;
+  }
+
+  .blog-header {
+    margin-bottom: 32px;
+    gap: $spacing-sm;
+
+    &__title {
+      font-size: 28px;
+    }
+
+    &__underline {
+      width: 70px;
+    }
+
+    &__filters {
+      gap: $spacing-md;
+    }
+
+    &__categories {
+      gap: $spacing-sm;
+    }
+
+    &__category {
+      font-size: $font-size-sm;
+      line-height: 32px;
+    }
+
+    &__search-input {
+      height: 36px;
+      font-size: $font-size-xs;
+    }
+  }
+
+  .blog-posts {
+    margin-bottom: 48px;
+  }
+
+  .blog-pagination {
+    padding: $spacing-md 0;
+  }
+}
+
+@media (max-width: $breakpoint-sm) {
+  .blog-page {
+    padding: 20px $spacing-sm 40px;
+  }
+
+  .blog-header {
+    &__title {
+      font-size: 24px;
+    }
+
+    &__category {
+      font-size: $font-size-xs;
+      line-height: 28px;
+    }
+  }
+
+  .blog-posts__grid {
+    gap: $spacing-lg;
+  }
+}
+
