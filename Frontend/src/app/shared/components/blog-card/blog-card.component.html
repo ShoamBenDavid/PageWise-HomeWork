@@ -1,0 +1,36 @@
+<article class="blog-card" [routerLink]="['/blog', post.slug]">
+  <!-- Featured Image -->
+  <div class="blog-card__image">
+    <img 
+      [src]="post.featuredImageUrl || '/assets/images/depositphotos_749740000-stock-illustration-photo-thumbnail-graphic-element-found.jpg'" 
+      [alt]="post.titleHebrew" 
+      loading="lazy"
+      (error)="$any($event.target).src = '/assets/images/depositphotos_749740000-stock-illustration-photo-thumbnail-graphic-element-found.jpg'"
+    />
+  </div>
+
+  <!-- Content -->
+  <div class="blog-card__content">
+    <!-- Heading Section -->
+    <div class="blog-card__heading">
+      <!-- Category Badge -->
+      <span class="blog-card__badge">
+        {{ post.categoryNameHebrew }}
+      </span>
+
+      <!-- Title & Excerpt -->
+      <div class="blog-card__text">
+        <h3 class="blog-card__title">{{ post.titleHebrew }}</h3>
+        <p class="blog-card__excerpt">{{ post.excerptHebrew }}</p>
+      </div>
+    </div>
+
+    <!-- Date -->
+    <div class="blog-card__info">
+      <time class="blog-card__date" [attr.datetime]="post.publishedAt">
+        {{ formatDate(post.publishedAt) }}
+      </time>
+    </div>
+  </div>
+</article>
+
