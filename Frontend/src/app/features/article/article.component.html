@@ -1,0 +1,104 @@
+<div class="page-wrapper">
+  <!-- Header -->
+  <app-header [userData]="userData()" />
+
+  <!-- Main Content -->
+  <main class="main-content">
+    @if (isLoading()) {
+      <!-- Loading State -->
+      <div class="article-page article-page--loading">
+        <div class="article-skeleton">
+          <div class="skeleton" style="height: 50px; width: 200px; margin-bottom: 16px;"></div>
+          <div class="skeleton" style="height: 400px; width: 100%; border-radius: 24px; margin-bottom: 32px;"></div>
+          <div class="skeleton" style="height: 28px; width: 60%; margin-bottom: 16px;"></div>
+          <div class="skeleton" style="height: 20px; width: 100%; margin-bottom: 8px;"></div>
+          <div class="skeleton" style="height: 20px; width: 100%; margin-bottom: 8px;"></div>
+          <div class="skeleton" style="height: 20px; width: 80%;"></div>
+        </div>
+      </div>
+    } @else if (error()) {
+      <!-- Error State -->
+      <div class="article-page article-page--error">
+        <div class="article-error">
+          <h2>אופס! משהו השתבש</h2>
+          <p>{{ error() }}</p>
+          <div class="article-error__actions">
+            <button class="article-error__btn" (click)="goBack()">חזרה לבלוג</button>
+          </div>
+        </div>
+      </div>
+    } @else if (article()) {
+      <!-- Clickable backdrop - clicking outside article returns to blog -->
+      <div class="article-backdrop" (click)="goBack()"></div>
+      
+      <!-- Article Content - clicks inside don't trigger navigation -->
+      <article class="article-page" (click)="$event.stopPropagation()">
+        <!-- Article Header -->
+        <header class="article-header">
+          <!-- Category Badge -->
+          <span class="article-header__category">{{ article()!.categoryNameHebrew }}</span>
+          
+          <!-- Title with Underline -->
+          <div class="article-header__title-wrapper">
+            <h1 class="article-header__title">{{ article()!.titleHebrew }}</h1>
+            <div class="article-header__underline"></div>
+          </div>
+
+          <!-- Subtitle -->
+          <p class="article-header__subtitle">שורת פתיחה. לורם איפסום דולור סיט אמט, קונסקטורר אדיפיסינג אלית ושבעגט ליבם סולגק. בראיט ולחת צורק מונחף, בגורמי מגמש. תרבנך וסתעד לכנו סתשם השמה - לתכי מורגם בורק? לתיג ישבעס.</p>
+          
+          <!-- Meta: Author & Date -->
+          <div class="article-header__meta">
+            <span class="article-header__author">
+              <svg class="article-header__author-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <circle cx="8" cy="4" r="3" stroke="#BBA9FA" stroke-width="1.5"/>
+                <path d="M2 14C2 11.2386 4.68629 9 8 9C11.3137 9 14 11.2386 14 14" stroke="#BBA9FA" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              {{ article()!.authorName }}
+            </span>
+            <span class="article-header__date">
+              <svg class="article-header__date-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <rect x="1" y="2" width="14" height="13" rx="1.5" stroke="#BBA9FA" stroke-width="1.5"/>
+                <path d="M1 6H15" stroke="#BBA9FA" stroke-width="1.5"/>
+                <path d="M4 0.5V3.5" stroke="#BBA9FA" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M12 0.5V3.5" stroke="#BBA9FA" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              {{ formatDate(article()!.publishedAt) }}
+            </span>
+            
+          </div>
+        </header>
+
+        <!-- Featured Image -->
+        <div class="article-image">
+          <img 
+            [src]="article()!.featuredImageUrl || '/assets/images/depositphotos_749740000-stock-illustration-photo-thumbnail-graphic-element-found.jpg'" 
+            [alt]="article()!.titleHebrew"
+            (error)="$any($event.target).src = '/assets/images/depositphotos_749740000-stock-illustration-photo-thumbnail-graphic-element-found.jpg'"
+          />
+        </div>
+
+        <!-- Article Content -->
+        <div class="article-content">
+          <p class="article-content__intro">
+            קובץ EPUB (קיצור של Electronic Publication) הוא פורמט דיגיטלי פופולרי לספרים אלקטרוניים, שמתאים לקריאה במכשירים כמו קוראי ספרים אלקטרוניים (כמו Kindle או Kobo), טאבלטים, מחשבים וסמארטפונים. יתרונו המרכזי הוא היכולת להתאים את התוכן לגודל המסך של המכשיר, מה שמאפשר חוויית קריאה נוחה בכל פלטפורמה. קיימים שני סוגים עיקריים של קבצי EPUB:
+          </p>
+
+          <ol class="article-content__list">
+            <li>
+              <span>EPUB עם פריסה זורמת (Reflowable EPUB) - בפורמט זה הטקסט מותאם באופן אוטומטי לגודל המסך והעדפות הקורא, כמו שינוי גודל פונט או סגנון קריאה. הוא מתאים במיוחד לספרי קריאה עם טקסט פשוט.</span>
+            </li>
+            <li>
+              <span>EPUB עם פריסה קבועה (Fixed Layout EPUB) - בפורמט זה העיצוב נשמר בדיוק כפי שהוגדר, כולל מיקום מדויק של תמונות, טקסט וגרפיקה. הוא מתאים לספרים עשירים בעיצוב, כמו ספרי ילדים, ספרי בישול או מגזינים.</span>
+            </li>
+          </ol>
+
+          <p class="article-content__outro">
+            שני הפורמטים מציעים חוויית קריאה דיגיטלית איכותית, בהתאם לצרכים של הקורא והתוכן.
+          </p>
+        </div>
+      </article>
+    }
+  </main>
+</div>
+
