@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PageWise.API", "PageWise.API\PageWise.API.csproj", "{BF63DDAC-496C-43ED-870B-9272EED7E149}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PageWise.Core", "PageWise.Core\PageWise.Core.csproj", "{D4C434E9-5D3B-4FF2-BBE7-9AD6F7E2E7BE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PageWise.Infrastructure", "PageWise.Infrastructure\PageWise.Infrastructure.csproj", "{0080B91A-9437-4650-9D39-6D9CDCEC8B77}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{BF63DDAC-496C-43ED-870B-9272EED7E149}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BF63DDAC-496C-43ED-870B-9272EED7E149}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BF63DDAC-496C-43ED-870B-9272EED7E149}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BF63DDAC-496C-43ED-870B-9272EED7E149}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D4C434E9-5D3B-4FF2-BBE7-9AD6F7E2E7BE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D4C434E9-5D3B-4FF2-BBE7-9AD6F7E2E7BE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D4C434E9-5D3B-4FF2-BBE7-9AD6F7E2E7BE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D4C434E9-5D3B-4FF2-BBE7-9AD6F7E2E7BE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0080B91A-9437-4650-9D39-6D9CDCEC8B77}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0080B91A-9437-4650-9D39-6D9CDCEC8B77}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0080B91A-9437-4650-9D39-6D9CDCEC8B77}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0080B91A-9437-4650-9D39-6D9CDCEC8B77}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
