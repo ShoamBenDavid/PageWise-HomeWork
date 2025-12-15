@@ -1,0 +1,42 @@
+<nav class="pagination" aria-label="Page navigation">
+  <!-- Previous Group Arrow (hidden when on first group) -->
+  @if (hasPreviousGroup) {
+    <button 
+      class="pagination__arrow pagination__arrow--prev"
+      (click)="previousGroup()"
+      aria-label="Previous 5 pages"
+    >
+      <svg width="8" height="14" viewBox="0 0 8 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M7 1L1 7L7 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  }
+
+  <!-- Page Numbers -->
+  <div class="pagination__pages">
+    @for (page of visiblePages; track page) {
+      <button 
+        class="pagination__item"
+        [class.pagination__item--active]="page === currentPage"
+        (click)="goToPage(page)"
+        [attr.aria-current]="page === currentPage ? 'page' : null"
+      >
+        {{ page }}
+      </button>
+    }
+  </div>
+
+  <!-- Next Group Arrow (hidden when on last group) -->
+  @if (hasNextGroup) {
+    <button 
+      class="pagination__arrow pagination__arrow--next"
+      (click)="nextGroup()"
+      aria-label="Next 5 pages"
+    >
+      <svg width="8" height="14" viewBox="0 0 8 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M1 13L7 7L1 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  }
+</nav>
+

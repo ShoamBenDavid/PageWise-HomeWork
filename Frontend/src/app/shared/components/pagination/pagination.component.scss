@@ -1,0 +1,124 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as *;
+
+.pagination {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-lg;
+
+  &__pages {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: $spacing-sm;
+  }
+
+  &__arrow {
+    @include flex-center;
+    width: 40px;
+    height: 40px;
+    background: $color-bg-white;
+    border: 1px solid $color-primary-accent;
+    border-radius: $radius-md;
+    cursor: pointer;
+    color: $color-primary-light;
+    transition: all $transition-fast;
+
+    &:hover {
+      background: $color-primary-soft;
+      color: $color-primary;
+      border-color: $color-primary-light;
+      transform: scale(1.05);
+    }
+
+    &--prev {
+      // Arrow pointing left (RTL: previous is on the right)
+    }
+
+    &--next {
+      // Arrow pointing right (RTL: next is on the left)
+    }
+  }
+
+  &__item {
+    @include flex-center;
+    min-width: 40px;
+    height: 40px;
+    padding: 0 $spacing-sm;
+    border: none;
+    border-radius: $radius-md;
+    background: transparent;
+    font-family: $font-primary;
+    font-weight: $font-weight-semibold;
+    font-size: $font-size-base;
+    line-height: 1;
+    color: $color-text-tertiary;
+    cursor: pointer;
+    transition: all $transition-fast;
+
+    &:hover {
+      color: $color-primary;
+      background: $color-primary-soft;
+      transform: scale(1.05);
+    }
+
+    &--active {
+      background: $color-primary-accent;
+      color: $color-primary-dark;
+      font-weight: $font-weight-bold;
+
+      &:hover {
+        transform: none;
+        background: $color-primary-accent;
+      }
+    }
+  }
+}
+
+// Responsive
+@media (max-width: $breakpoint-md) {
+  .pagination {
+    gap: $spacing-md;
+
+    &__pages {
+      gap: $spacing-xs;
+    }
+
+    &__arrow {
+      width: 36px;
+      height: 36px;
+    }
+
+    &__item {
+      min-width: 36px;
+      height: 36px;
+      font-size: $font-size-sm;
+    }
+  }
+}
+
+@media (max-width: $breakpoint-sm) {
+  .pagination {
+    gap: $spacing-sm;
+
+    &__arrow {
+      width: 32px;
+      height: 32px;
+
+      svg {
+        width: 6px;
+        height: 12px;
+      }
+    }
+
+    &__item {
+      min-width: 32px;
+      height: 32px;
+      font-size: $font-size-xs;
+      padding: 0 $spacing-xs;
+    }
+  }
+}
+
