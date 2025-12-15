@@ -1,0 +1,51 @@
+# Dependencies
+node_modules/
+Frontend/node_modules/
+
+# Build outputs
+dist/
+build/
+Frontend/dist/
+Frontend/.angular/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+Frontend/pagewise-blog/
+
+# .NET
+bin/
+obj/
+*.user
+*.suo
+*.cache
+*.dll
+*.pdb
+*.exe
+
+# Environment
+.env
+.env.local
+.env.*.local
+appsettings.*.json
+!appsettings.json
+!appsettings.Development.json
+
+# Test
+coverage/
+.nyc_output/
+
+# Misc
+*.tmp
+*.temp
+
