@@ -1,0 +1,33 @@
+<header class="header" [class.header--hidden]="isHidden">
+  <div class="header__container">
+    <!-- Logo -->
+    <a routerLink="/" class="header__logo">
+      PageWise
+    </a>
+
+    <!-- Navigation & Actions -->
+    <div class="header__nav-wrapper">
+      <!-- Navigation Links -->
+       <!-- Auth Buttons -->
+      <div class="header__actions">
+      
+        <button class="header__btn header__btn--primary">
+          נסו בחינם
+        </button>
+        <button class="header__btn header__btn--secondary">
+          כניסה
+        </button>
+      </div>
+      <nav class="header__nav">
+        @for (link of navLinks; track link.path) {
+          <a [routerLink]="link.path" class="header__nav-link">
+            {{ link.label }}
+          </a>
+        }
+      </nav>
+
+      
+    </div>
+  </div>
+</header>
+
